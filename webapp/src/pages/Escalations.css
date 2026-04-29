@@ -1,0 +1,177 @@
+.escalations-page { max-width: 1400px; }
+
+/* ── Summary Bar ── */
+.esc-summary-bar {
+  display: flex;
+  gap: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.esc-sum-item {
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.esc-sum-val { font-size: 1.35rem; font-weight: 700; font-family: 'Outfit', sans-serif; display: block; }
+.esc-sum-label { font-size: 0.72rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* ── Kanban Board ── */
+.kanban-board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.kanban-column {
+  background: rgba(248, 250, 252, 0.5);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+}
+
+.kanban-header {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-top: 3px solid var(--color-primary);
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+}
+
+.kanban-count {
+  margin-left: auto;
+  background: var(--color-primary-light);
+  color: var(--color-primary);
+  padding: 0.1rem 0.5rem;
+  border-radius: var(--radius-full);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.kanban-items { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.75rem; min-height: 200px; }
+
+.kanban-card {
+  cursor: pointer;
+}
+
+.kanban-card:hover {
+  border-color: var(--color-primary-light);
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.kanban-empty {
+  text-align: center;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  padding: 2rem;
+}
+
+.kc-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.severity-badge {
+  font-size: 0.62rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius-full);
+}
+
+.sev-critical { background: var(--color-danger-light); color: var(--color-danger-dark); }
+.sev-high { background: var(--color-warning-light); color: var(--color-warning-dark); }
+.sev-medium { background: var(--color-primary-light); color: var(--color-primary); }
+
+.sla-badge {
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.15rem 0.5rem;
+  border-radius: var(--radius-sm);
+}
+
+.sla-breached { background: var(--color-danger-light); color: var(--color-danger-dark); }
+.sla-warning { background: var(--color-warning-light); color: var(--color-warning-dark); }
+.sla-ok { background: var(--color-success-light); color: var(--color-success-dark); }
+
+.kc-dist { font-size: 0.95rem; margin-bottom: 0.3rem; }
+.kc-reason { font-size: 0.78rem; color: var(--color-text-muted); line-height: 1.4; margin-bottom: 0.6rem; }
+
+.kc-footer {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  color: var(--color-text-muted);
+}
+
+.kc-assigned, .kc-date { display: flex; align-items: center; gap: 0.25rem; }
+
+/* ── Timeline ── */
+.kc-timeline {
+  margin-top: 1rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.kc-timeline h5 {
+  font-size: 0.78rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-bottom: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.timeline-note {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 0.65rem;
+  position: relative;
+}
+
+.tn-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  flex-shrink: 0;
+  margin-top: 0.3rem;
+}
+
+.timeline-note:not(:last-child) .tn-dot::after {
+  content: '';
+  position: absolute;
+  left: 3.5px;
+  top: 12px;
+  width: 1px;
+  height: calc(100% - 6px);
+  background: var(--color-border);
+}
+
+.tn-content { flex: 1; }
+.tn-author { font-weight: 600; font-size: 0.78rem; color: var(--color-primary); }
+.tn-content p { font-size: 0.78rem; margin: 0.15rem 0 0.1rem; color: var(--color-text); line-height: 1.4; }
+.tn-time { font-size: 0.68rem; color: var(--color-text-muted); }
+
+/* ── Responsive ── */
+@media (max-width: 1200px) {
+  .kanban-board { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+  .esc-summary-bar { flex-direction: column; }
+}
